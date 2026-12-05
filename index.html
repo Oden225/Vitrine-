@@ -89,6 +89,7 @@ a:hover{color:var(--ink)}
 }
 </style>
 <link rel="stylesheet" href="css/ui-story.css">
+<link rel="stylesheet" href="css/site.css">
 <style>
 /* film des outils : panneau d'infos aux couleurs de la page, scène en bleu nuit de marque */
 #story{--us-display:var(--font-display);--us-body:var(--font-sans);--us-mono:var(--font-sans);--us-display-weight:600;
@@ -104,144 +105,121 @@ a:hover{color:var(--ink)}
 <body>
 <div style="min-height:100vh;min-height:100svh;background:var(--surface)">
 
-<div class="brand-panel">
-  <header style="max-width:1200px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)">
-    <a href="#" style="text-decoration:none;color:var(--ink);font-family:var(--font-display);font-size:20px;font-weight:600">Dr Romaric Balet</a>
-    <nav style="display:flex;gap:28px;font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600">
-      <a href="#offre" style="color:var(--ink-muted);text-decoration:none" class="hv1">Offre</a>
-      <a href="#projets" style="color:var(--ink-muted);text-decoration:none" class="hv1">Outils</a>
-      <a href="#parcours" style="color:var(--ink-muted);text-decoration:none" class="hv1">Parcours</a>
-      <a href="#contact" style="color:var(--ink-muted);text-decoration:none" class="hv1">Contact</a>
-    </nav>
+<header class="topbar">
+    <a class="pill brand" href="#top"><svg viewBox="0 0 178.2 178.2" aria-hidden="true"><g transform="translate(-20.9 -27.5)"><path class="od-logo-ring" d="M157.22 41.04 A89.1 89.1 0 1 1 62.78 41.04 L77.94 65.29 A60.5 60.5 0 1 0 142.06 65.29 Z M135.34 53.17 A14.3 14.3 0 1 1 163.94 53.17 A14.3 14.3 0 1 1 135.34 53.17 Z M56.06 53.17 A14.3 14.3 0 1 1 84.66 53.17 A14.3 14.3 0 1 1 56.06 53.17 Z"/><circle class="od-logo-dot" cx="110" cy="116.6" r="23.1"/></g></svg><span><b>Dr Romaric Balet</b><small>Médecin généraliste · San Pedro</small></span></a>
+    <nav class="pill nav" aria-label="Sections"><a href="#offre">Offre</a><a href="#projets">Outils</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+    <a class="btn btn-dark" href="https://wa.me/2250767087494?text=Bonjour%20Docteur%2C%20je%20souhaite%20une%20d%C3%A9monstration%20de%20vos%20outils." target="_blank" rel="noopener"><span><span class="long">Demander une </span>démonstration</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11L11 5M6 5h5v5"/></svg></span></a>
   </header>
 
-  <section style="max-width:1200px;margin:0 auto;padding:80px 24px 96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:64px;align-items:center">
+  <main id="top">
+  <section class="hero" aria-label="Accueil">
+    <div class="hero-text">
+      <h1 data-anim="rise">Soigner, puis <em>outiller</em> ceux qui soignent.</h1>
+      <p class="lead" data-anim="rise">J'exerce en clinique à San Pedro, en Côte d'Ivoire. À partir des besoins que je rencontre en consultation, au laboratoire et en imagerie, je conçois des outils simples qui font gagner du temps aux soignants et sécurisent la prise en charge.</p>
+      <div class="actions" data-anim="rise">
+        <a class="btn btn-primary" href="https://wa.me/2250767087494?text=Bonjour%20Docteur%2C%20je%20souhaite%20une%20d%C3%A9monstration%20de%20vos%20outils." target="_blank" rel="noopener">Demander une démonstration<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11L11 5M6 5h5v5"/></svg></span></a>
+        <a class="btn btn-ghost" href="#projets">Voir les outils</a>
+      </div>
+    </div>
+    <div class="hero-visual brand-panel">
+      <svg class="ecg" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 h110 l10 -4 l10 4 h20 l6 6 l8 -40 l8 50 l6 -16 h18 q12 -12 24 0 h80 h110 l10 -4 l10 4 h20 l6 6 l8 -40 l8 50 l6 -16 h18 q12 -12 24 0 h80 h110 l10 -4 l10 4 h20 l6 6 l8 -40 l8 50 l6 -16 h18 q12 -12 24 0 h80 h110 l10 -4 l10 4 h20 l6 6 l8 -40 l8 50 l6 -16 h18 q12 -12 24 0 h80" data-anim="ecg" style="stroke:var(--accent)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <div class="phone" data-anim="float"><img width="600" height="1216" src="img/normodose-calcul.webp" alt="NormoDose, calcul de dose chez l'enfant de 25 kg"></div>
+      <div class="live" id="live" aria-label="Exemple de calcul avec NormoDose">
+        <div class="live-head"><span>Exemple · NormoDose</span><span class="dot">calcul</span></div>
+        <ol>
+          <li><span><b>Enfant, 25 kg</b><small>Poids saisi</small></span><span class="ok" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></li>
+          <li><span><b>Amoxicilline IV</b><small>100 mg/kg/j en 3 injections</small></span><span class="ok" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></li>
+          <li class="result"><span><b>835 mg par injection</b><small>Dose calculée au poids</small></span><span class="ok" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></li>
+        </ol>
+        <p class="live-note">Calcul affiché à l'écran, à vérifier avec la concentration du flacon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="Résultats en clinique">
+    <div class="stat"><span class="num">≈ <span data-count="300">300</span><small>échos</small></span><p>comptes rendus d'échographie imprimés</p></div>
+    <div class="stat"><span class="num"><span data-count="5">5</span><small>min</small></span><p>gagnées à chaque saisie de compte rendu</p></div>
+    <div class="stat"><span class="num">≈ <span data-count="200">200</span><small>feuilles</small></span><p>résultats de biologie imprimés</p></div>
+    <blockquote class="quote"><p>« Ça fait gagner un temps fou. »</p><cite>Kouakou Leonnie, secrétaire de la clinique</cite></blockquote>
+  </section>
+
+  <section class="manifesto" aria-label="Approche">
+    <p data-words>Des outils conçus pour le terrain : connexion instable, impression papier, consultations chargées.</p>
+  </section>
+
+  <section id="offre" class="offer">
+    <div class="offer-head" data-anim="reveal">
+      <h2 class="section-title">Des outils pensés par un médecin, installés dans votre structure.</h2>
+      <a class="btn btn-ghost" href="#contact">Me contacter</a>
+    </div>
+
+    <div class="block block-clair" data-anim="reveal">
+      <div>
+        <h3>Pour les cliniques</h3>
+        <ul class="rows">
+          <li><span class="k">+</span><span>Plus d'examens par jour : le compte rendu est prêt à imprimer dès la fin de la saisie.</span></li>
+          <li><span class="k">+</span><span>Moins de patients perdus de vue, donc des consultations de suivi récupérées.</span></li>
+          <li><span class="k">+</span><span>Des documents homogènes, à l'en-tête de la clinique, quel que soit le praticien.</span></li>
+          <li><span class="k">+</span><span>Une équipe formée sur place, sans matériel coûteux.</span></li>
+        </ul>
+      </div>
+      <div class="mini" aria-hidden="true">
+        <h4>Compte rendu d'échographie</h4><p class="sub">Échographie pelvienne</p>
+        <div class="line"><span>Mise en page</span><span class="tag tag-ok">Automatique</span></div>
+        <div class="line"><span>Champs oubliés</span><span class="tag tag-warn">Signalés</span></div>
+        <div class="btn-fake">Enregistrer et imprimer</div>
+      </div>
+    </div>
+
+    <div class="block block-panel brand-panel" data-anim="reveal">
+      <div>
+        <h3>Pour les médecins et soignants</h3>
+        <ul class="rows">
+          <li><span class="k">+</span><span>Moins de temps à rédiger, plus de temps pour le patient.</span></li>
+          <li><span class="k">+</span><span>Des calculs de dose vérifiés selon le poids et le terrain.</span></li>
+          <li><span class="k">+</span><span>Des outils qui marchent sur un téléphone ordinaire, même sans réseau.</span></li>
+          <li><span class="k">+</span><span>Conçus par un confrère qui exerce dans les mêmes conditions que vous.</span></li>
+        </ul>
+      </div>
+      <div class="mini" aria-hidden="true">
+        <h4>Les outils</h4><p class="sub">Quatre en service, trois en préparation</p>
+        <div class="line"><span>NormoDose</span><span class="tag tag-ok">En service</span></div>
+        <div class="line"><span>Comptes rendus d'échographie</span><span class="tag tag-ok">En service</span></div>
+        <div class="line"><span>Résultats de laboratoire</span><span class="tag tag-ok">En service</span></div>
+        <div class="line"><span>Syndromik</span><span class="tag tag-dev">En préparation</span></div>
+      </div>
+    </div>
+
+    <div class="block block-menthe" data-anim="reveal">
+      <div>
+        <h3>Comment on travaille</h3>
+        <p class="intro">Trois étapes, de la première rencontre à l'outil installé.</p>
+      </div>
+      <ul class="rows">
+        <li><span class="k">1</span><span><b>Démonstration.</b> Je vous présente les outils sur place ou en visio, avec vos propres cas.</span></li>
+        <li><span class="k">2</span><span><b>Mise en place.</b> Adaptation à votre structure : en-tête, examens, modèles de comptes rendus.</span></li>
+        <li><span class="k">3</span><span><b>Sur mesure.</b> Un besoin précis dans votre service ? On conçoit l'outil ensemble.</span></li>
+      </ul>
+    </div>
+
+    <div class="block block-abricot" data-anim="reveal">
+      <div>
+        <h3>Données patients</h3>
+      </div>
+      <div class="facts">
+        <p>Les données restent dans la structure : sur ses appareils, ou sur l'espace qu'elle choisit.</p>
+        <p>Les outils fonctionnent hors connexion : pas de dépendance au réseau.</p>
+        <p>Aucune donnée n'est revendue ni partagée avec des tiers.</p>
+        <p>Le contenu médical est aligné sur les protocoles nationaux ivoiriens.</p>
+      </div>
+    </div>
+  </section>
+
+    <section id="projets" class="tools">
     <div style="display:flex;flex-direction:column;gap:32px">
-      <span data-anim="rise" style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);font-weight:600">Médecin généraliste — Santé numérique</span>
-      <h1 data-anim="rise" style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(36px,5vw,56px);line-height:1;letter-spacing:-0.01em;text-wrap:balance">Soigner, puis <em style="color:var(--accent);font-style:normal">outiller</em> ceux qui soignent.</h1>
-      <p data-anim="rise" style="margin:0;font-size:18px;line-height:1.7;color:var(--ink-muted);max-width:540px;text-wrap:pretty">J'exerce en clinique à San Pedro, en Côte d'Ivoire. À partir des besoins que je rencontre en consultation, au laboratoire et en imagerie, je conçois des outils simples qui font gagner du temps aux soignants et sécurisent la prise en charge.</p>
-      <div data-anim="rise" style="display:flex;gap:12px;flex-wrap:wrap">
-        <a href="https://wa.me/2250767087494?text=Bonjour%20Docteur%2C%20je%20souhaite%20une%20d%C3%A9monstration%20de%20vos%20outils." target="_blank" rel="noopener" style="padding:14px 24px;border-radius:var(--radius-md);background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;min-height:var(--control-md)" class="hv2">Demander une démonstration</a>
-        <a href="#projets" style="padding:14px 24px;border-radius:var(--radius-md);border:1px solid var(--line-strong);color:var(--ink);font-weight:500;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;min-height:var(--control-md)" class="hv3">Voir les outils</a>
-      </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center">
-      <div data-anim="rise" style="display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)">
-        <div style="display:flex;flex-direction:column;gap:6px;padding:16px 0;border-bottom:1px solid var(--line)">
-          <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);font-weight:600">Outil</span>
-          <span style="font-family:var(--font-display);font-size:20px;font-weight:600">NormoDose</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:6px;padding:16px 0;border-bottom:1px solid var(--line)">
-          <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);font-weight:600">Poids saisi</span>
-          <span data-count="25" data-suffix=" kg" style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:22px;color:var(--accent);font-weight:600">25 kg</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:6px;padding:16px 0;border-bottom:1px solid var(--line)">
-          <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);font-weight:600">Amoxicilline IV</span>
-          <span data-count="835" data-suffix=" mg / inj." style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:22px;color:var(--accent);font-weight:600">835 mg / inj.</span>
-        </div>
-        <span style="padding-top:14px;font-size:13px;line-height:1.5;color:var(--ink-muted)">Calcul affiché à l'écran, à vérifier avec la concentration du flacon.</span>
-      </div>
-      <div data-anim="float" style="padding:7px;border-radius:36px;background:var(--device);border:1px solid var(--line);box-shadow:0 40px 90px -20px rgba(4,18,34,.6),0 0 0 8px rgba(143,189,235,.12)">
-        <img width="600" height="1216" src="img/normodose-calcul.webp" alt="NormoDose, calcul de dose chez l'enfant de 25 kg" style="border-radius:29px;width:100%">
-      </div>
-    </div>
-  </section>
-
-  <div aria-hidden="true" style="max-width:1200px;margin:-48px auto 0;padding:0 24px 24px;position:relative">
-    <svg viewBox="0 0 1200 60" preserveAspectRatio="none" style="display:block;width:100%;height:60px;overflow:visible">
-      <path d="M0 30 H0" style="stroke:var(--line)" stroke-width="1" fill="none"></path>
-      <path data-anim="ecg" d="M0 30 h110 l10 -4 l10 4 h20 l6 6 l8 -40 l8 50 l6 -16 h18 q12 -12 24 0 h80 h110 l10 -4 l10 4 h20 l6 6 l8 -40 l8 50 l6 -16 h18 q12 -12 24 0 h80 h110 l10 -4 l10 4 h20 l6 6 l8 -40 l8 50 l6 -16 h18 q12 -12 24 0 h80 h110 l10 -4 l10 4 h20 l6 6 l8 -40 l8 50 l6 -16 h18 q12 -12 24 0 h80 " style="stroke:var(--accent)" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"></path>
-    </svg>
-  </div>
-
-</div>
-
-  <section style="max-width:1200px;margin:0 auto;padding:40px 24px 88px;display:flex;flex-direction:column;gap:40px">
-    <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);font-weight:600">Résultats en clinique</span>
-    <div data-anim="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 32px">
-        <div style="display:flex;flex-direction:column;gap:10px;padding:24px 24px 24px 0;border-top:1px solid var(--line)">
-          <span style="font-family:var(--font-sans);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.01em;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--ink)">≈ <span data-count="300">300</span><span style="font-size:0.45em;color:var(--accent);margin-left:6px">échos</span></span>
-          <span style="font-size:15px;line-height:1.5;color:var(--ink-muted);max-width:260px">comptes rendus d'échographie imprimés</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:24px 24px 24px 0;border-top:1px solid var(--line)">
-          <span style="font-family:var(--font-sans);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.01em;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--ink)"><span data-count="5">5</span><span style="font-size:0.45em;color:var(--accent);margin-left:6px">min</span></span>
-          <span style="font-size:15px;line-height:1.5;color:var(--ink-muted);max-width:260px">gagnées à chaque saisie de compte rendu</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:24px 24px 24px 0;border-top:1px solid var(--line)">
-          <span style="font-family:var(--font-sans);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.01em;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--ink)">≈ <span data-count="200">200</span><span style="font-size:0.45em;color:var(--accent);margin-left:6px">feuilles</span></span>
-          <span style="font-size:15px;line-height:1.5;color:var(--ink-muted);max-width:260px">résultats de biologie imprimés</span>
-        </div>
-    </div>
-    <blockquote style="margin:0;display:flex;flex-direction:column;gap:14px;max-width:760px">
-      <p style="margin:0;font-family:var(--font-display);font-style:normal;font-size:clamp(24px,2.8vw,32px);line-height:1.25;color:var(--ink);font-weight:600">« Ça fait gagner un temps fou. »</p>
-      <cite style="font-style:normal;font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);font-weight:600">Kouakou Leonnie, secrétaire de la clinique</cite>
-    </blockquote>
-  </section>
-
-  <section id="offre" style="background:var(--surface-sunken);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-    <div style="max-width:1200px;margin:0 auto;padding:96px 24px;display:flex;flex-direction:column;gap:56px">
-      <div data-anim="reveal" style="display:flex;flex-direction:column;gap:12px;max-width:720px">
-        <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);font-weight:600">Ce que je propose</span>
-        <h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.05;text-wrap:balance">Des outils pensés par un médecin, installés dans votre structure.</h2>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px">
-        <div style="display:flex;flex-direction:column;gap:18px">
-          <span style="font-family:var(--font-display);font-size:20px;font-weight:600">Pour les cliniques</span>
-          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
-            <li style="display:flex;gap:12px;font-size:16px;line-height:1.55;color:var(--ink)"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;color:var(--accent);flex:none;font-weight:600">+</span><span>Plus d'examens par jour : le compte rendu est prêt à imprimer dès la fin de la saisie.</span></li>
-            <li style="display:flex;gap:12px;font-size:16px;line-height:1.55;color:var(--ink)"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;color:var(--accent);flex:none;font-weight:600">+</span><span>Moins de patients perdus de vue, donc des consultations de suivi récupérées.</span></li>
-            <li style="display:flex;gap:12px;font-size:16px;line-height:1.55;color:var(--ink)"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;color:var(--accent);flex:none;font-weight:600">+</span><span>Des documents homogènes, à l'en-tête de la clinique, quel que soit le praticien.</span></li>
-            <li style="display:flex;gap:12px;font-size:16px;line-height:1.55;color:var(--ink)"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;color:var(--accent);flex:none;font-weight:600">+</span><span>Une équipe formée sur place, sans matériel coûteux.</span></li>
-          </ul>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:18px">
-          <span style="font-family:var(--font-display);font-size:20px;font-weight:600">Pour les médecins et soignants</span>
-          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
-            <li style="display:flex;gap:12px;font-size:16px;line-height:1.55;color:var(--ink)"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;color:var(--accent);flex:none;font-weight:600">+</span><span>Moins de temps à rédiger, plus de temps pour le patient.</span></li>
-            <li style="display:flex;gap:12px;font-size:16px;line-height:1.55;color:var(--ink)"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;color:var(--accent);flex:none;font-weight:600">+</span><span>Des calculs de dose vérifiés selon le poids et le terrain.</span></li>
-            <li style="display:flex;gap:12px;font-size:16px;line-height:1.55;color:var(--ink)"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;color:var(--accent);flex:none;font-weight:600">+</span><span>Des outils qui marchent sur un téléphone ordinaire, même sans réseau.</span></li>
-            <li style="display:flex;gap:12px;font-size:16px;line-height:1.55;color:var(--ink)"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;color:var(--accent);flex:none;font-weight:600">+</span><span>Conçus par un confrère qui exerce dans les mêmes conditions que vous.</span></li>
-          </ul>
-        </div>
-      </div>
-      <div data-anim="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
-        <div style="display:flex;flex-direction:column;gap:10px;padding:var(--space-4) var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:var(--surface-raised);box-shadow:var(--shadow-sm)">
-          <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;color:var(--accent);font-weight:600">01</span>
-          <span style="font-family:var(--font-display);font-size:20px;line-height:1.15;font-weight:600">Démonstration</span>
-          <span style="font-size:15px;line-height:1.55;color:var(--ink-muted)">Je vous présente les outils sur place ou en visio, avec vos propres cas.</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:var(--space-4) var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:var(--surface-raised);box-shadow:var(--shadow-sm)">
-          <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;color:var(--accent);font-weight:600">02</span>
-          <span style="font-family:var(--font-display);font-size:20px;line-height:1.15;font-weight:600">Mise en place</span>
-          <span style="font-size:15px;line-height:1.55;color:var(--ink-muted)">Adaptation à votre structure : en-tête, examens, modèles de comptes rendus.</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:var(--space-4) var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:var(--surface-raised);box-shadow:var(--shadow-sm)">
-          <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;color:var(--accent);font-weight:600">03</span>
-          <span style="font-family:var(--font-display);font-size:20px;line-height:1.15;font-weight:600">Sur mesure</span>
-          <span style="font-size:15px;line-height:1.55;color:var(--ink-muted)">Un besoin précis dans votre service ? On conçoit l'outil ensemble.</span>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:18px;padding-top:32px;border-top:1px solid var(--line)">
-        <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);font-weight:600">Données patients</span>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 32px">
-          <p style="margin:0;font-size:15px;line-height:1.6;color:var(--ink)">Les données restent dans la structure : sur ses appareils, ou sur l'espace qu'elle choisit.</p>
-          <p style="margin:0;font-size:15px;line-height:1.6;color:var(--ink)">Les outils fonctionnent hors connexion : pas de dépendance au réseau.</p>
-          <p style="margin:0;font-size:15px;line-height:1.6;color:var(--ink)">Aucune donnée n'est revendue ni partagée avec des tiers.</p>
-          <p style="margin:0;font-size:15px;line-height:1.6;color:var(--ink)">Le contenu médical est aligné sur les protocoles nationaux ivoiriens.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projets" style="max-width:1200px;margin:0 auto;padding:0 24px">
-    <div style="border-top:1px solid var(--line);padding:56px 0 24px;display:flex;flex-direction:column;gap:40px">
       <div data-anim="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px 56px;align-items:end">
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);font-weight:600">Outils</span>
-          <h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.05">Quatre en service, trois en préparation</h2>
-        </div>
-        <p style="margin:0;font-size:16px;line-height:1.6;color:var(--ink-muted);max-width:460px">Des outils conçus pour le terrain : connexion instable, impression papier, consultations chargées. Chaque outil en action ci-dessous, sur les captures des applications.</p>
+        <h2 class="section-title">Quatre en service, trois en préparation</h2>
+        <p class="lead">Chaque outil en action ci-dessous, sur les captures des applications.</p>
       </div>
       <div id="story" role="region" aria-roledescription="film" aria-label="Film des outils"></div>
       <nav aria-label="Fiches des outils" style="display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:20px">
@@ -251,11 +229,12 @@ a:hover{color:var(--ink)}
     </div>
   </section>
 
-  <article data-anim="reveal" id="cr-01" style="max-width:1200px;margin:0 auto;padding:72px 24px">
+  <div class="sheets">
+  <article data-anim="reveal" id="cr-01" class="sheet" style="">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px;align-items:start">
       <div style="display:flex;flex-direction:column;gap:32px">
         <div style="display:flex;flex-direction:column;gap:14px">
-          <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;color:var(--accent);font-weight:600">CR 01 — WEB ET ANDROID</span>
+          <span class="badge">CR 01 — WEB ET ANDROID</span>
           <h3 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1">NormoDose</h3>
           <p style="margin:0;font-size:17px;color:var(--ink-muted)">Aide au calcul de posologie</p>
         </div>
@@ -274,7 +253,7 @@ a:hover{color:var(--ink)}
     </div>
   </article>
 
-  <article data-anim="reveal" id="cr-02" style="max-width:1200px;margin:0 auto;padding:72px 24px;border-top:1px solid var(--line)">
+  <article data-anim="reveal" id="cr-02" class="sheet" style="">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px;align-items:start">
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start">
         <div style="padding:4px;border-radius:24px;background:var(--device);border:1px solid var(--line);margin-top:96px"><img loading="lazy" decoding="async" width="600" height="1138" src="img/visitemed-accueil.webp" alt="Accueil VisiteMed" style="border-radius:20px;width:100%"></div>
@@ -283,7 +262,7 @@ a:hover{color:var(--ink)}
       </div>
       <div style="display:flex;flex-direction:column;gap:32px">
         <div style="display:flex;flex-direction:column;gap:14px">
-          <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;color:var(--accent);font-weight:600">CR 02 — APPLICATION WEB</span>
+          <span class="badge">CR 02 — APPLICATION WEB</span>
           <h3 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1">VisiteMed</h3>
           <p style="margin:0;font-size:17px;color:var(--ink-muted)">Répertoire des délégués médicaux</p>
         </div>
@@ -297,10 +276,10 @@ a:hover{color:var(--ink)}
     </div>
   </article>
 
-  <article data-anim="reveal" id="cr-03" style="max-width:1200px;margin:0 auto;padding:72px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:40px">
+  <article data-anim="reveal" id="cr-03" class="sheet" style="display:flex;flex-direction:column;gap:40px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 56px;align-items:end">
       <div style="display:flex;flex-direction:column;gap:14px">
-        <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;color:var(--accent);font-weight:600">CR 03 — EN SERVICE EN CLINIQUE</span>
+        <span class="badge">CR 03 — EN SERVICE EN CLINIQUE</span>
         <h3 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.02">Comptes rendus d'échographie</h3>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted);font-weight:600">Technique</span><p style="margin:0;font-size:17px;line-height:1.65;color:var(--ink);text-wrap:pretty">Le médecin choisit le type d'examen et saisit ses mesures. Le compte rendu se met en page automatiquement, prêt à imprimer, et les champs oubliés sont signalés avant l'impression.</p></div>
@@ -319,10 +298,10 @@ a:hover{color:var(--ink)}
     </div>
   </article>
 
-  <article data-anim="reveal" id="cr-04" style="max-width:1200px;margin:0 auto;padding:72px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:40px">
+  <article data-anim="reveal" id="cr-04" class="sheet" style="display:flex;flex-direction:column;gap:40px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 56px;align-items:end">
       <div style="display:flex;flex-direction:column;gap:14px">
-        <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;color:var(--accent);font-weight:600">CR 04 — EN SERVICE EN CLINIQUE</span>
+        <span class="badge">CR 04 — EN SERVICE EN CLINIQUE</span>
         <h3 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.02">Résultats de laboratoire</h3>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted);font-weight:600">Technique</span><p style="margin:0;font-size:17px;line-height:1.65;color:var(--ink);text-wrap:pretty">Le biologiste coche les examens demandés et la feuille de résultats se compose, avec les valeurs de référence selon le patient (homme, femme, enfant, nouveau-né) et une observation proposée.</p></div>
@@ -337,17 +316,17 @@ a:hover{color:var(--ink)}
     </div>
   </article>
 
-  <div style="max-width:1200px;margin:0 auto;padding:96px 24px 0">
-    <div style="border-top:2px solid var(--accent);padding-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px 56px;align-items:end">
+  <div class="sheets-break">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px 56px;align-items:end">
       <h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.05">En préparation</h2>
       <p style="margin:0;font-size:16px;line-height:1.6;color:var(--ink-muted)">Trois outils en cours de développement. Les cliniques intéressées peuvent participer aux premiers essais.</p>
     </div>
   </div>
 
-  <article data-anim="reveal" id="cr-05" style="max-width:1200px;margin:0 auto;padding:72px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:48px">
+  <article data-anim="reveal" id="cr-05" class="sheet" style="display:flex;flex-direction:column;gap:48px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 56px;align-items:start">
       <div style="display:flex;flex-direction:column;gap:14px">
-        <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;color:var(--accent);display:flex;align-items:center;gap:10px;font-weight:600"><span style="width:7px;height:7px;border-radius:50%;border:1px solid var(--ink-muted)"></span>CR 05 — EN DÉVELOPPEMENT</span>
+        <span class="badge" style="display:inline-flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;border:1px solid var(--ink-muted)"></span>CR 05 — EN DÉVELOPPEMENT</span>
         <h3 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1">Syndromik</h3>
         <p style="margin:0;font-size:17px;color:var(--ink-muted)">Des signes aux pathologies, hors connexion</p>
       </div>
@@ -380,10 +359,10 @@ a:hover{color:var(--ink)}
     <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;color:var(--ink-muted);text-align:center;font-weight:600">Captures de l'application réelle.</span>
   </article>
 
-  <article data-anim="reveal" id="cr-06" style="max-width:1200px;margin:0 auto;padding:72px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:48px">
+  <article data-anim="reveal" id="cr-06" class="sheet" style="display:flex;flex-direction:column;gap:48px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 56px;align-items:start">
       <div style="display:flex;flex-direction:column;gap:14px">
-        <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;color:var(--accent);display:flex;align-items:center;gap:10px;font-weight:600"><span style="width:7px;height:7px;border-radius:50%;border:1px solid var(--ink-muted)"></span>CR 06 — EN DÉVELOPPEMENT</span>
+        <span class="badge" style="display:inline-flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;border:1px solid var(--ink-muted)"></span>CR 06 — EN DÉVELOPPEMENT</span>
         <h3 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1">RDVmed</h3>
         <p style="margin:0;font-size:17px;color:var(--ink-muted)">Suivi des rendez-vous et relance des patients</p>
       </div>
@@ -416,10 +395,10 @@ a:hover{color:var(--ink)}
     <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;color:var(--ink-muted);text-align:center;font-weight:600">Captures de l'application, patients fictifs.</span>
   </article>
 
-  <article data-anim="reveal" id="cr-07" style="max-width:1200px;margin:0 auto;padding:72px 24px 104px;border-top:1px solid var(--line)">
+  <article data-anim="reveal" id="cr-07" class="sheet" style="">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 56px;align-items:start">
       <div style="display:flex;flex-direction:column;gap:14px">
-        <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;color:var(--accent);display:flex;align-items:center;gap:10px;font-weight:600"><span style="width:7px;height:7px;border-radius:50%;border:1px solid var(--ink-muted)"></span>CR 07 — EN DÉVELOPPEMENT</span>
+        <span class="badge" style="display:inline-flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;border:1px solid var(--ink-muted)"></span>CR 07 — EN DÉVELOPPEMENT</span>
         <h3 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1">InECG</h3>
         <p style="margin:0;font-size:17px;color:var(--ink-muted)">Aide à l'interprétation de l'ECG</p>
       </div>
@@ -429,12 +408,12 @@ a:hover{color:var(--ink)}
       </div>
     </div>
   </article>
+  </div>
 
-  <section id="parcours" style="background:var(--surface-sunken);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-    <div style="max-width:1200px;margin:0 auto;padding:96px 24px;display:flex;flex-direction:column;gap:40px">
+  <section id="parcours" class="career">
+    <div style="display:flex;flex-direction:column;gap:40px">
       <div style="display:flex;flex-direction:column;gap:12px">
-        <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);font-weight:600">Antécédents</span>
-        <h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.4vw,40px)">Parcours</h2>
+        <h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-.02em">Parcours</h2>
       </div>
       <div data-anim="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px">
         <div style="display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:2px solid var(--accent)"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:13px;color:var(--accent);font-weight:600">Depuis 2025</span><span style="font-family:var(--font-display);font-size:20px;line-height:1.2;font-weight:600">Médecin résident, responsable médical et paramédical</span><span style="font-size:14px;line-height:1.5;color:var(--ink-muted)">Groupe Médical La Lumière, San Pedro</span></div>
@@ -443,7 +422,7 @@ a:hover{color:var(--ink)}
         <div style="display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:2px solid var(--line)"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink-muted);font-weight:600">2022 à 2025</span><span style="font-family:var(--font-display);font-size:20px;line-height:1.2;font-weight:600">Médecin en centres médicaux et à l'hôpital</span><span style="font-size:14px;line-height:1.5;color:var(--ink-muted)">Abidjan : médecin assistant à l'Hôpital général de Koumassi, médecin résident au Centre médical Le Paradis de Padre Pio, vacations à la Clinique médicale Angré et au Centre médical Ivanna Roxane (Songon)</span></div>
       </div>
       <div data-anim="reveal" style="display:flex;flex-direction:column;gap:8px">
-        <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);font-weight:600">Formation continue</span>
+        <h3 style="margin:16px 0 4px;font:600 20px/1.2 var(--font-display)">Formation continue</h3>
         <ul style="list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)">
           <li style="display:grid;grid-template-columns:minmax(0,52px) minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--line)"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink-muted);font-weight:600">2026</span><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:16px;line-height:1.45;color:var(--ink)">Politique de financement de la santé pour la couverture santé universelle</span><span style="font-size:14px;line-height:1.5;color:var(--ink-muted)">Formation en ligne de l'Organisation mondiale de la santé, mai 2026. <a href="https://campus.paho.org/who/mod/simplecertificate/verify.php?code=116e9dc5-d481-4e99-8723-2808a33a4da5" target="_blank" rel="noopener" class="hv4" style="color:var(--ink-muted);text-decoration:underline;text-underline-offset:3px">Certificat vérifiable</a></span></span></li>
           <li style="display:grid;grid-template-columns:minmax(0,52px) minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--line)"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink-muted);font-weight:600">2025</span><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:16px;line-height:1.45;color:var(--ink)">Salon de la sécurité et santé au travail (Salon SST 2025)</span><span style="font-size:14px;line-height:1.5;color:var(--ink-muted)">Participation à la 1<sup style="line-height:0">re</sup> édition, « Défis de la sécurité et santé au travail en Afrique », en ligne, novembre 2025.</span></span></li>
@@ -454,22 +433,21 @@ a:hover{color:var(--ink)}
     </div>
   </section>
 
-  <footer id="contact" style="max-width:1200px;margin:0 auto;padding:96px 24px 32px;display:flex;flex-direction:column;gap:56px">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px 64px;align-items:start">
-      <div style="display:flex;flex-direction:column;gap:16px">
-        <span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);font-weight:600">Contact</span>
-        <h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.05">Demandez une démonstration.</h2>
-        <p style="margin:0;font-size:17px;line-height:1.6;color:var(--ink-muted);max-width:440px">Clinique, cabinet, laboratoire ou confrère : écrivez-moi, je vous réponds rapidement.</p>
-        <a href="https://wa.me/2250767087494?text=Bonjour%20Docteur%2C%20je%20souhaite%20une%20d%C3%A9monstration%20de%20vos%20outils." target="_blank" rel="noopener" style="align-self:flex-start;margin-top:8px;padding:16px 26px;border-radius:var(--radius-md);background:var(--accent);color:var(--on-accent);font-weight:600;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;min-height:var(--control-md)" class="hv2">Écrire sur WhatsApp</a>
+  </main>
+
+  <footer id="contact" class="contact brand-panel">
+    <div class="contact-inner">
+      <div data-anim="reveal">
+        <h2>Demandez une démonstration.</h2>
+        <p class="lead">Clinique, cabinet, laboratoire ou confrère : écrivez-moi, je vous réponds rapidement.</p>
+        <a class="btn btn-primary" href="https://wa.me/2250767087494?text=Bonjour%20Docteur%2C%20je%20souhaite%20une%20d%C3%A9monstration%20de%20vos%20outils." target="_blank" rel="noopener">Écrire sur WhatsApp<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11L11 5M6 5h5v5"/></svg></span></a>
       </div>
-      <div style="display:flex;flex-direction:column;border-top:1px solid var(--line)">
-        <a href="tel:+2250767087494" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)" class="hv4"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);font-weight:600">Tél. / WhatsApp</span><span style="font-size:18px">+225 07 67 08 74 94</span></a>
-        <a href="mailto:baletromaricadolphe@gmail.com" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)" class="hv4"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);font-weight:600">E-mail</span><span style="font-size:18px;overflow-wrap:anywhere">baletromaricadolphe@gmail.com</span></a>
-        <a href="https://www.tiktok.com/@odenlabs0" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)" class="hv4"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);font-weight:600">TikTok</span><span style="font-size:18px">@odenlabs0</span></a>
-        <a href="https://github.com/Oden225" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)" class="hv4"><span style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);font-weight:600">GitHub</span><span style="font-size:18px">github.com/Oden225</span></a>
-      </div>
+      <div class="contact-card" data-anim="reveal"><a href="tel:+2250767087494"><span>Tél. / WhatsApp</span><strong>+225 07 67 08 74 94</strong></a><a href="mailto:baletromaricadolphe@gmail.com"><span>E-mail</span><strong>baletromaricadolphe@gmail.com</strong></a><a href="https://www.tiktok.com/@odenlabs0" target="_blank" rel="noopener"><span>TikTok</span><strong>@odenlabs0</strong></a><a href="https://github.com/Oden225" target="_blank" rel="noopener"><span>GitHub</span><strong>github.com/Oden225</strong></a></div>
     </div>
-    <div style="border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px;font-size:14px;color:var(--ink-muted)"><span>© 2026 Dr Balet Dégri Romaric Adolphe · San Pedro, Côte d'Ivoire</span><span style="display:inline-flex;align-items:center;gap:10px">Un projet <svg class="od-logo" viewBox="0 0 1041.17 178.2" role="img" aria-label="Odenlabs" style="height:22px;width:auto;display:block"><g transform="translate(-20.9 -27.5)"><path class="od-logo-ring" d="M157.22 41.04 A89.1 89.1 0 1 1 62.78 41.04 L77.94 65.29 A60.5 60.5 0 1 0 142.06 65.29 Z M135.34 53.17 A14.3 14.3 0 1 1 163.94 53.17 A14.3 14.3 0 1 1 135.34 53.17 Z M56.06 53.17 A14.3 14.3 0 1 1 84.66 53.17 A14.3 14.3 0 1 1 56.06 53.17 Z"/><circle class="od-logo-dot" cx="110" cy="116.6" r="23.1"/><path class="od-logo-oden" d="M295.3790697674419 174.55348837209306C327.84418604651165 174.55348837209306 347.5651162790698 152.97209302325584 347.5651162790698 120.97209302325584C347.5651162790698 88.87906976744189 327.84418604651165 67.29767441860467 295.3790697674419 67.29767441860467C262.82093023255817 67.29767441860467 243.10000000000002 88.87906976744189 243.10000000000002 120.97209302325584C243.10000000000002 152.97209302325584 262.82093023255817 174.55348837209306 295.3790697674419 174.55348837209306ZM295.3790697674419 149.71627906976747C282.9139534883721 149.71627906976747 276.21627906976744 138.08837209302328 276.21627906976744 120.78604651162793C276.21627906976744 103.39069767441863 282.9139534883721 92.13488372093026 295.3790697674419 92.13488372093026C307.84418604651165 92.13488372093026 314.5418604651163 103.39069767441863 314.5418604651163 120.78604651162793C314.5418604651163 138.08837209302328 307.84418604651165 149.71627906976747 295.3790697674419 149.71627906976747ZM397.0125581395349 174.08837209302328C412.826511627907 174.08837209302328 422.12883720930233 165.15813953488373 426.22186046511627 155.76279069767443H427.33813953488374V172.60000000000002H459.33813953488374V33.99534883720932H426.9660465116279V86.4604651162791H426.22186046511627C422.31488372093025 77.0651162790698 413.3846511627907 67.29767441860467 396.733488372093 67.29767441860467C374.87302325581396 67.29767441860467 355.33813953488374 84.22790697674421 355.33813953488374 120.69302325581398C355.33813953488374 155.94883720930235 373.8497674418605 174.08837209302328 397.0125581395349 174.08837209302328ZM408.08232558139537 148.78604651162794C395.52418604651166 148.78604651162794 388.733488372093 137.6232558139535 388.733488372093 120.69302325581398C388.733488372093 103.76279069767445 395.52418604651166 92.69302325581398 408.08232558139537 92.69302325581398C420.45441860465115 92.69302325581398 427.7102325581395 103.48372093023258 427.7102325581395 120.69302325581398C427.7102325581395 137.71627906976747 420.3613953488372 148.78604651162794 408.08232558139537 148.78604651162794ZM523.5762790697675 174.55348837209306C548.7855813953488 174.55348837209306 565.8088372093023 163.11162790697676 571.0181395348837 145.0651162790698L542.0879069767442 140.32093023255817C539.4832558139535 147.2976744186047 532.8786046511627 151.0186046511628 524.1344186046512 151.0186046511628C511.8553488372093 151.0186046511628 503.57627906976745 143.57674418604654 503.0181395348837 128.50697674418606H572.506511627907V120.32093023255817C572.506511627907 85.99534883720932 551.5762790697675 67.29767441860467 522.366976744186 67.29767441860467C491.1111627906977 67.29767441860467 471.1111627906977 88.87906976744189 471.1111627906977 120.97209302325584C471.1111627906977 154.27441860465117 490.92511627906975 174.55348837209306 523.5762790697675 174.55348837209306ZM503.2041860465116 109.6232558139535C504.413488372093 98.18139534883723 511.2041860465116 90.83255813953491 522.6460465116279 90.83255813953491C533.9948837209303 90.83255813953491 540.4134883720931 97.80930232558141 541.7158139534884 109.6232558139535ZM616.2795348837209 113.25116279069769C616.2795348837209 101.15813953488374 623.4423255813954 93.99534883720932 634.046976744186 93.99534883720932C644.6516279069767 93.99534883720932 650.9772093023256 100.97209302325584 650.9772093023256 112.69302325581398V172.60000000000002H683.4423255813954V106.36744186046514C683.4423255813954 82.83255813953491 669.2097674418604 67.29767441860467 647.4423255813954 67.29767441860467C630.6051162790698 67.29767441860467 620.3725581395349 76.60000000000002 614.8841860465116 91.01860465116282L614.3260465116279 68.60000000000002H583.8144186046511V172.60000000000002H616.2795348837209Z"/><path class="od-logo-labs" d="M731.5874418604651 33.99534883720932H699.1223255813953V172.60000000000002H731.5874418604651ZM776.4767441860465 174.4604651162791C790.8953488372092 174.4604651162791 800.9418604651162 168.69302325581398 806.6162790697674 157.99534883720932H807.453488372093V172.60000000000002H837.9651162790698V101.99534883720932C837.9651162790698 79.66976744186049 817.5930232558139 67.29767441860467 791.7325581395348 67.29767441860467C765.6860465116279 67.29767441860467 749.313953488372 79.48372093023258 745.2209302325581 97.25116279069769L774.6162790697674 101.0651162790698C776.3837209302325 94.55348837209304 782.4302325581396 90.36744186046514 791.453488372093 90.36744186046514C800.2906976744185 90.36744186046514 805.5930232558139 94.4604651162791 805.5930232558139 101.6232558139535V101.99534883720932C805.5930232558139 108.41395348837212 798.5232558139535 109.71627906976747 780.9418604651163 111.20465116279073C759.9186046511627 112.97209302325584 742.2441860465116 120.69302325581398 742.2441860465116 143.76279069767443C742.2441860465116 164.32093023255817 756.4767441860465 174.4604651162791 776.4767441860465 174.4604651162791ZM786.3372093023255 152.97209302325584C778.5232558139535 152.97209302325584 772.9418604651163 149.2511627906977 772.9418604651163 142.27441860465117C772.9418604651163 135.39069767441862 778.3372093023255 131.2976744186047 787.9186046511627 129.90232558139536C793.9651162790698 128.97209302325584 802.1511627906976 127.57674418604654 805.8720930232557 125.6232558139535V135.57674418604654C805.8720930232557 145.80930232558143 797.2209302325581 152.97209302325584 786.3372093023255 152.97209302325584ZM916.1567441860464 174.08837209302328C939.2265116279068 174.08837209302328 957.8311627906976 155.94883720930235 957.8311627906976 120.69302325581398C957.8311627906976 84.22790697674421 938.2032558139533 67.29767441860467 916.3427906976743 67.29767441860467C899.7846511627906 67.29767441860467 890.8544186046511 77.0651162790698 886.947441860465 86.4604651162791H886.2032558139533V33.99534883720932H853.7381395348835V172.60000000000002H885.8311627906976V155.76279069767443H886.947441860465C891.0404651162789 165.15813953488373 900.2497674418603 174.08837209302328 916.1567441860464 174.08837209302328ZM905.0869767441859 148.78604651162794C892.7148837209301 148.78604651162794 885.4590697674417 137.71627906976747 885.4590697674417 120.69302325581398C885.4590697674417 103.48372093023258 892.7148837209301 92.69302325581398 905.0869767441859 92.69302325581398C917.6451162790696 92.69302325581398 924.4358139534883 103.76279069767445 924.4358139534883 120.69302325581398C924.4358139534883 137.6232558139535 917.5520930232557 148.78604651162794 905.0869767441859 148.78604651162794ZM1013.3251162790697 174.55348837209306C1041.6972093023255 174.55348837209306 1062.0693023255812 160.78604651162794 1062.0693023255812 139.39069767441862C1062.0693023255812 124.32093023255817 1052.1158139534882 115.20465116279073 1031.4646511627907 111.29767441860467L1011.5576744186046 107.57674418604654C1002.6274418604651 105.80930232558141 999.8367441860464 102.55348837209304 999.8367441860464 98.36744186046514C999.8367441860464 93.0651162790698 1005.9762790697673 89.6232558139535 1013.7902325581395 89.6232558139535C1022.534418604651 89.6232558139535 1028.4879069767442 93.71627906976747 1030.4413953488372 100.69302325581398L1059.0925581395347 96.13488372093026C1055.4646511627907 78.27441860465119 1039.2786046511626 67.29767441860467 1013.2320930232557 67.29767441860467C985.3251162790697 67.29767441860467 967.4646511627906 79.57674418604654 967.4646511627906 100.32093023255817C967.4646511627906 116.22790697674421 977.6972093023255 126.36744186046514 998.2553488372092 130.2744186046512L1016.3948837209301 133.80930232558143C1025.0460465116278 135.57674418604654 1029.1390697674417 138.2744186046512 1029.1390697674417 143.11162790697676C1029.1390697674417 148.4139534883721 1023.6506976744186 151.76279069767443 1014.534418604651 151.76279069767443C1003.4646511627906 151.76279069767443 997.6041860465116 147.11162790697676 994.9995348837208 138.08837209302328L964.8599999999999 142.8325581395349C968.4879069767441 162.73953488372095 986.720465116279 174.55348837209306 1013.3251162790697 174.55348837209306Z"/></g></svg></span></div>
+    <div class="foot">
+      <svg class="giant od-logo" viewBox="0 0 1041.17 178.2" role="img" aria-label="Odenlabs"><g transform="translate(-20.9 -27.5)"><path class="od-logo-ring" d="M157.22 41.04 A89.1 89.1 0 1 1 62.78 41.04 L77.94 65.29 A60.5 60.5 0 1 0 142.06 65.29 Z M135.34 53.17 A14.3 14.3 0 1 1 163.94 53.17 A14.3 14.3 0 1 1 135.34 53.17 Z M56.06 53.17 A14.3 14.3 0 1 1 84.66 53.17 A14.3 14.3 0 1 1 56.06 53.17 Z"/><circle class="od-logo-dot" cx="110" cy="116.6" r="23.1"/><path class="od-logo-oden" d="M295.3790697674419 174.55348837209306C327.84418604651165 174.55348837209306 347.5651162790698 152.97209302325584 347.5651162790698 120.97209302325584C347.5651162790698 88.87906976744189 327.84418604651165 67.29767441860467 295.3790697674419 67.29767441860467C262.82093023255817 67.29767441860467 243.10000000000002 88.87906976744189 243.10000000000002 120.97209302325584C243.10000000000002 152.97209302325584 262.82093023255817 174.55348837209306 295.3790697674419 174.55348837209306ZM295.3790697674419 149.71627906976747C282.9139534883721 149.71627906976747 276.21627906976744 138.08837209302328 276.21627906976744 120.78604651162793C276.21627906976744 103.39069767441863 282.9139534883721 92.13488372093026 295.3790697674419 92.13488372093026C307.84418604651165 92.13488372093026 314.5418604651163 103.39069767441863 314.5418604651163 120.78604651162793C314.5418604651163 138.08837209302328 307.84418604651165 149.71627906976747 295.3790697674419 149.71627906976747ZM397.0125581395349 174.08837209302328C412.826511627907 174.08837209302328 422.12883720930233 165.15813953488373 426.22186046511627 155.76279069767443H427.33813953488374V172.60000000000002H459.33813953488374V33.99534883720932H426.9660465116279V86.4604651162791H426.22186046511627C422.31488372093025 77.0651162790698 413.3846511627907 67.29767441860467 396.733488372093 67.29767441860467C374.87302325581396 67.29767441860467 355.33813953488374 84.22790697674421 355.33813953488374 120.69302325581398C355.33813953488374 155.94883720930235 373.8497674418605 174.08837209302328 397.0125581395349 174.08837209302328ZM408.08232558139537 148.78604651162794C395.52418604651166 148.78604651162794 388.733488372093 137.6232558139535 388.733488372093 120.69302325581398C388.733488372093 103.76279069767445 395.52418604651166 92.69302325581398 408.08232558139537 92.69302325581398C420.45441860465115 92.69302325581398 427.7102325581395 103.48372093023258 427.7102325581395 120.69302325581398C427.7102325581395 137.71627906976747 420.3613953488372 148.78604651162794 408.08232558139537 148.78604651162794ZM523.5762790697675 174.55348837209306C548.7855813953488 174.55348837209306 565.8088372093023 163.11162790697676 571.0181395348837 145.0651162790698L542.0879069767442 140.32093023255817C539.4832558139535 147.2976744186047 532.8786046511627 151.0186046511628 524.1344186046512 151.0186046511628C511.8553488372093 151.0186046511628 503.57627906976745 143.57674418604654 503.0181395348837 128.50697674418606H572.506511627907V120.32093023255817C572.506511627907 85.99534883720932 551.5762790697675 67.29767441860467 522.366976744186 67.29767441860467C491.1111627906977 67.29767441860467 471.1111627906977 88.87906976744189 471.1111627906977 120.97209302325584C471.1111627906977 154.27441860465117 490.92511627906975 174.55348837209306 523.5762790697675 174.55348837209306ZM503.2041860465116 109.6232558139535C504.413488372093 98.18139534883723 511.2041860465116 90.83255813953491 522.6460465116279 90.83255813953491C533.9948837209303 90.83255813953491 540.4134883720931 97.80930232558141 541.7158139534884 109.6232558139535ZM616.2795348837209 113.25116279069769C616.2795348837209 101.15813953488374 623.4423255813954 93.99534883720932 634.046976744186 93.99534883720932C644.6516279069767 93.99534883720932 650.9772093023256 100.97209302325584 650.9772093023256 112.69302325581398V172.60000000000002H683.4423255813954V106.36744186046514C683.4423255813954 82.83255813953491 669.2097674418604 67.29767441860467 647.4423255813954 67.29767441860467C630.6051162790698 67.29767441860467 620.3725581395349 76.60000000000002 614.8841860465116 91.01860465116282L614.3260465116279 68.60000000000002H583.8144186046511V172.60000000000002H616.2795348837209Z"/><path class="od-logo-labs" d="M731.5874418604651 33.99534883720932H699.1223255813953V172.60000000000002H731.5874418604651ZM776.4767441860465 174.4604651162791C790.8953488372092 174.4604651162791 800.9418604651162 168.69302325581398 806.6162790697674 157.99534883720932H807.453488372093V172.60000000000002H837.9651162790698V101.99534883720932C837.9651162790698 79.66976744186049 817.5930232558139 67.29767441860467 791.7325581395348 67.29767441860467C765.6860465116279 67.29767441860467 749.313953488372 79.48372093023258 745.2209302325581 97.25116279069769L774.6162790697674 101.0651162790698C776.3837209302325 94.55348837209304 782.4302325581396 90.36744186046514 791.453488372093 90.36744186046514C800.2906976744185 90.36744186046514 805.5930232558139 94.4604651162791 805.5930232558139 101.6232558139535V101.99534883720932C805.5930232558139 108.41395348837212 798.5232558139535 109.71627906976747 780.9418604651163 111.20465116279073C759.9186046511627 112.97209302325584 742.2441860465116 120.69302325581398 742.2441860465116 143.76279069767443C742.2441860465116 164.32093023255817 756.4767441860465 174.4604651162791 776.4767441860465 174.4604651162791ZM786.3372093023255 152.97209302325584C778.5232558139535 152.97209302325584 772.9418604651163 149.2511627906977 772.9418604651163 142.27441860465117C772.9418604651163 135.39069767441862 778.3372093023255 131.2976744186047 787.9186046511627 129.90232558139536C793.9651162790698 128.97209302325584 802.1511627906976 127.57674418604654 805.8720930232557 125.6232558139535V135.57674418604654C805.8720930232557 145.80930232558143 797.2209302325581 152.97209302325584 786.3372093023255 152.97209302325584ZM916.1567441860464 174.08837209302328C939.2265116279068 174.08837209302328 957.8311627906976 155.94883720930235 957.8311627906976 120.69302325581398C957.8311627906976 84.22790697674421 938.2032558139533 67.29767441860467 916.3427906976743 67.29767441860467C899.7846511627906 67.29767441860467 890.8544186046511 77.0651162790698 886.947441860465 86.4604651162791H886.2032558139533V33.99534883720932H853.7381395348835V172.60000000000002H885.8311627906976V155.76279069767443H886.947441860465C891.0404651162789 165.15813953488373 900.2497674418603 174.08837209302328 916.1567441860464 174.08837209302328ZM905.0869767441859 148.78604651162794C892.7148837209301 148.78604651162794 885.4590697674417 137.71627906976747 885.4590697674417 120.69302325581398C885.4590697674417 103.48372093023258 892.7148837209301 92.69302325581398 905.0869767441859 92.69302325581398C917.6451162790696 92.69302325581398 924.4358139534883 103.76279069767445 924.4358139534883 120.69302325581398C924.4358139534883 137.6232558139535 917.5520930232557 148.78604651162794 905.0869767441859 148.78604651162794ZM1013.3251162790697 174.55348837209306C1041.6972093023255 174.55348837209306 1062.0693023255812 160.78604651162794 1062.0693023255812 139.39069767441862C1062.0693023255812 124.32093023255817 1052.1158139534882 115.20465116279073 1031.4646511627907 111.29767441860467L1011.5576744186046 107.57674418604654C1002.6274418604651 105.80930232558141 999.8367441860464 102.55348837209304 999.8367441860464 98.36744186046514C999.8367441860464 93.0651162790698 1005.9762790697673 89.6232558139535 1013.7902325581395 89.6232558139535C1022.534418604651 89.6232558139535 1028.4879069767442 93.71627906976747 1030.4413953488372 100.69302325581398L1059.0925581395347 96.13488372093026C1055.4646511627907 78.27441860465119 1039.2786046511626 67.29767441860467 1013.2320930232557 67.29767441860467C985.3251162790697 67.29767441860467 967.4646511627906 79.57674418604654 967.4646511627906 100.32093023255817C967.4646511627906 116.22790697674421 977.6972093023255 126.36744186046514 998.2553488372092 130.2744186046512L1016.3948837209301 133.80930232558143C1025.0460465116278 135.57674418604654 1029.1390697674417 138.2744186046512 1029.1390697674417 143.11162790697676C1029.1390697674417 148.4139534883721 1023.6506976744186 151.76279069767443 1014.534418604651 151.76279069767443C1003.4646511627906 151.76279069767443 997.6041860465116 147.11162790697676 994.9995348837208 138.08837209302328L964.8599999999999 142.8325581395349C968.4879069767441 162.73953488372095 986.720465116279 174.55348837209306 1013.3251162790697 174.55348837209306Z"/></g></svg>
+      <div class="foot-row"><span>© 2026 Dr Balet Dégri Romaric Adolphe · San Pedro, Côte d'Ivoire</span><span>Un projet Odenlabs</span></div>
+    </div>
   </footer>
 
 </div>
