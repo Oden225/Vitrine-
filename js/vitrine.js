@@ -124,8 +124,47 @@ const CHAPTERS=[
    result:{title:'Relance du patient', meta:'WhatsApp, SMS ou appel', value:'Patient relancé'}}
 ];
 
+// phrase manifeste : les mots passent du gris à l'encre au fil du défilement
+function manifesto(){
+  const p=document.querySelector('[data-words]');
+  if(!p) return;
+  const words=p.textContent.trim().split(/[ \n\t]+/);  // les espaces insécables restent dans le mot
+  p.textContent='';
+  const spans=words.map((w,i)=>{ const s=document.createElement('span'); s.className='w'; s.textContent=w; p.append(s); if(i<words.length-1) p.append(' '); return s; });
+  if(reduce){ spans.forEach(s=>s.classList.add('on')); return; }
+  let ticking=false;
+  const update=()=>{
+    ticking=false;
+    const r=p.getBoundingClientRect(), vh=innerHeight;
+    const t=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));
+    const n=Math.round(t*spans.length);
+    spans.forEach((s,i)=>s.classList.toggle('on',i<n));
+  };
+  addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
+  update();
+}
+
+// carte d'exemple de l'accueil : les étapes du calcul se cochent l'une après l'autre
+function liveCard(){
+  const el=document.getElementById('live');
+  if(!el||reduce) return;
+  const items=[...el.querySelectorAll('li')];
+  let timer=null, i=0;
+  el.classList.add('playing');
+  const step=()=>{
+    if(i<items.length){ items[i].classList.add('on'); i++; timer=setTimeout(step,i<items.length?900:2600); }
+    else { items.forEach(li=>li.classList.remove('on')); i=0; timer=setTimeout(step,700); }
+  };
+  new IntersectionObserver(es=>{
+    if(es[0].isIntersecting){ if(!timer) timer=setTimeout(step,500); }
+    else { clearTimeout(timer); timer=null; }
+  },{threshold:.4}).observe(el);
+}
+
 siteMotion();
 counters();
+manifesto();
+liveCard();
 const root=document.getElementById('story');
 if(root && window.createUIStory) window.story=createUIStory(root,CHAPTERS,{hold:1000,labels:{prev:'Outil précédent',next:'Outil suivant',pause:'Mettre en pause',play:'Lire le film',chapter:'Outil',fiche:'Voir la fiche',open:'Ouvrir'}});
 })();
