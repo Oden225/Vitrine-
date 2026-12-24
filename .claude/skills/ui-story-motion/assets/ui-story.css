@@ -41,8 +41,9 @@
 
 /* écran de l'application */
 .us-cam{position:absolute;inset:0;perspective:1300px}
-.us-panel{position:absolute;border-radius:12px;overflow:hidden;background:#fff;opacity:0;will-change:transform;
-  box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 0 6px rgba(255,255,255,.07),0 40px 60px -20px rgba(0,0,0,.75)}
+/* --us-ss : facteur de suréchantillonnage posé par le script (l'écran est mis en page plus grand puis réduit) */
+.us-panel{--k:var(--us-ss,1);position:absolute;border-radius:calc(12px*var(--k));overflow:hidden;background:#fff;opacity:0;will-change:transform;
+  box-shadow:0 0 0 calc(1px*var(--k)) rgba(255,255,255,.35),0 0 0 calc(6px*var(--k)) rgba(255,255,255,.07),0 calc(40px*var(--k)) calc(60px*var(--k)) calc(-20px*var(--k)) rgba(0,0,0,.75)}
 .us-panel img{display:block;width:100%;height:100%;object-fit:cover;user-select:none}
 .us-sheen{position:absolute;inset:-40%;pointer-events:none;transform:translateX(-60%);
   background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%)}
@@ -89,6 +90,7 @@
 .us-feats li.on::before{background:var(--us-accent);border-color:var(--us-accent)}
 .us-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
 .us-link{-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 150ms ease,color 150ms ease;font:600 14px var(--us-body);text-decoration:none;padding:12px 20px;border-radius:var(--us-radius);min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--us-accent)}
+.us-ext{width:14px;height:14px;margin-left:8px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .us-link.primary{color:var(--us-accent-ink);background:var(--us-accent)}
 .us-link.ghost{color:var(--us-accent);background:none}
 .us-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}

@@ -89,6 +89,7 @@ Ce que le moteur garantit déjà (à préserver si on le modifie) :
 - chaque relance incrémente un numéro de lecture : une ancienne boucle s'arrête d'elle-même (`alive()`), pas de films superposés ;
 - `still()` remet la scène dans un état propre (pause, changement de taille, sortie d'écran).
 - boutons qui répondent au doigt (`scale(.97)` sur `:active`, 160 ms) et survols réservés aux souris (`@media (hover: hover) and (pointer: fine)`) ;
+- l'écran reste net au zoom malgré la perspective (suréchantillonnage `SS`, voir les pièges) ;
 - rien n'apparaît depuis `scale(0)` : le logo part de 0,5 avec un flou, l'anneau de surlignage de 0,85, l'étiquette grandit depuis sa pointe (`transform-origin: 50% 100%`).
 
 Options : `hold` (lecture d'une étiquette, ms), `autoplay`, `headingTag`, `labels` (textes des boutons), `onCue(nom, chapitre)` (temps forts, pour le son). Méthodes renvoyées : `goTo(i)`, `setPaused(bool)`, `chapter`.
@@ -118,5 +119,6 @@ Pièges connus :
 | Le point visé n'est pas au centre | origine et transformation animées séparément | `camT()` calcule les deux ensemble |
 | Films superposés après un clic | ancienne boucle encore active | tester `alive()` après chaque `await` |
 | L'écran reste visible derrière l'ouverture | l'image fixe de départ finit de charger après le début du film | `still()` mémorise le numéro de lecture et abandonne s'il a changé |
+| Écran flou pendant les zooms | un calque en perspective est dessiné à sa taille de mise en page, puis agrandi | `layout()` met l'écran en page jusqu'à 2 fois plus grand (`SS`, selon la définition de la capture) et `camT()` divise le zoom d'autant ; multiplier aussi par `SS` les flous, rayons et décalages appliqués à l'écran |
 | Coche invisible | `stroke-dasharray` différent de la longueur du tracé | garder 20 pour le tracé fourni, ou recalculer avec `getTotalLength()` |
 | Sons décalés dans la vidéo | origine des horloges différente du début de l'enregistrement | `record.mjs` mesure ce décalage et l'applique ; vérifier à l'oreille sur le premier clic |
