@@ -108,19 +108,24 @@ function createUIStory(root, chapters, opts) {
   }
 
   /* ---------- caméra sur l'écran ---------- */
-  let box = { W: 0, H: 0, w: 0, h: 0, l: 0, t: 0 };
+  let box = { W: 0, H: 0, w: 0, h: 0, l: 0, t: 0 }, SS = 1;
   const OVER = { x: .5, y: .5, zoom: .9, rx: 14, ry: -18 };
   const FLAT = { x: .5, y: .5, zoom: .9, rx: 0, ry: 0 };
   function layout() {
     const W = stage.clientWidth, H = stage.clientHeight, a = (img.naturalWidth || 16) / (img.naturalHeight || 10);
     let h = H * .84, w = h * a; if (w > W * .74) { w = W * .74; h = w / a; }
+    // suréchantillonnage : l'écran est mis en page SS fois plus grand puis réduit par la caméra.
+    // Un calque en perspective est dessiné à sa taille de mise en page : sans cela, le zoom le rend flou.
+    SS = Math.max(1, Math.min(2, (img.naturalWidth || w) / (w * (window.devicePixelRatio || 1))));
+    w *= SS; h *= SS;
     box = { W, H, w, h, l: (W - w) / 2, t: (H - h) / 2 };
     Object.assign(panel.style, { width: w + 'px', height: h + 'px', left: box.l + 'px', top: box.t + 'px' });
+    panel.style.setProperty('--us-ss', SS);
   }
   const camT = h => {
     const dx = box.W / 2 - (box.l + h.x * box.w), dy = box.H * .56 - (box.t + h.y * box.h);
     return { transformOrigin: `${h.x * 100}% ${h.y * 100}%`,
-      transform: `translate(${dx}px,${dy}px) rotateX(${h.rx ?? 10}deg) rotateY(${h.ry ?? -12}deg) scale(${h.zoom ?? 2})` };
+      transform: `translate(${dx}px,${dy}px) rotateX(${h.rx ?? 10}deg) rotateY(${h.ry ?? -12}deg) scale(${(h.zoom ?? 2) / SS})` };
   };
   const cam = (h, d) => go(panel, camT(h), { duration: d || 900 });
   const cursorTo = (x, y, d) => go(cursor, { transform: `translate(${x}px,${y}px)`, opacity: 1 }, { duration: d || 650, easing: 'cubic-bezier(.5,0,.2,1)' });
@@ -151,7 +156,8 @@ function createUIStory(root, chapters, opts) {
     c.screens.flatMap(s => s.hotspots || []).forEach(h => { el('li', '', feats).textContent = h.label; });
     actions.textContent = '';
     if (c.fiche) { const a = el('a', 'us-link primary', actions); a.href = c.fiche; a.textContent = o.labels.fiche; }
-    if (c.url) { const a = el('a', 'us-link ghost', actions); a.href = c.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = (c.urlLabel || o.labels.open) + ' →'; }
+    if (c.url) { const a = el('a', 'us-link ghost', actions); a.href = c.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = c.urlLabel || o.labels.open;
+      a.insertAdjacentHTML('beforeend', '<svg class="us-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>'); }
     [...dots.children].forEach((b, i) => b.setAttribute('aria-current', i === ci));
     img.alt = c.screens[0].alt || c.title || c.name;
   }
@@ -215,7 +221,7 @@ function createUIStory(root, chapters, opts) {
     layout();
     const over = camT(OVER);
     panel.style.transformOrigin = '50% 50%';
-    await A(panel, [{ opacity: 0, filter: 'blur(6px)', transform: `translate(0px,${H * .14}px) rotateX(66deg) rotateZ(-20deg) scale(.3)` },
+    await A(panel, [{ opacity: 0, filter: `blur(${6 * SS}px)`, transform: `translate(0px,${H * .14}px) rotateX(66deg) rotateZ(-20deg) scale(${.3 / SS})` },
                     { opacity: 1, filter: 'blur(0px)', transform: over.transform }], { duration: 720, easing: EASE.back });
     cue('land');
     sheen.animate([{ transform: 'translateX(-60%)' }, { transform: 'translateX(60%)' }], { duration: reduce ? 1 : 1000, easing: 'ease-in-out' });
@@ -231,21 +237,21 @@ function createUIStory(root, chapters, opts) {
         cue('whip');
         go(cursor, { opacity: 0 }, { duration: 150 });
         const cur = getComputedStyle(panel).transform;
-        await A(panel, [{ transform: cur, filter: 'blur(0px)', opacity: 1 }, { transform: cur + ` translateX(${-box.w * .5}px)`, filter: 'blur(8px)', opacity: 0 }], { duration: 260, easing: EASE.in });
+        await A(panel, [{ transform: cur, filter: 'blur(0px)', opacity: 1 }, { transform: cur + ` translateX(${-box.w * .5}px)`, filter: `blur(${8 * SS}px)`, opacity: 0 }], { duration: 260, easing: EASE.in });
         if (!alive()) return;
         img.src = s.src; await img.decode().catch(() => {}); if (!alive()) return;
         layout();
         const t = camT(OVER);
         panel.getAnimations().forEach(a => a.cancel());
         panel.style.transformOrigin = t.transformOrigin;
-        await A(panel, [{ transform: t.transform + ` translateX(${box.w * .5}px)`, filter: 'blur(8px)', opacity: 0 }, { transform: t.transform, filter: 'blur(0px)', opacity: 1 }], { duration: 320 });
+        await A(panel, [{ transform: t.transform + ` translateX(${box.w * .5}px)`, filter: `blur(${8 * SS}px)`, opacity: 0 }, { transform: t.transform, filter: 'blur(0px)', opacity: 1 }], { duration: 320 });
         panel.getAnimations().forEach(a => { try { a.commitStyles(); } catch (e) {} a.cancel(); });
       }
       img.alt = s.alt || c.title || c.name;
       for (const h of (s.hotspots || [])) {
         if (!alive()) return;
         go(hl, { opacity: 0 }, { duration: 150 });
-        panel.animate([{ filter: 'blur(0px)' }, { filter: 'blur(1.6px)' }, { filter: 'blur(0px)' }], { duration: reduce ? 1 : 900 });
+        panel.animate([{ filter: 'blur(0px)' }, { filter: `blur(${1.6 * SS}px)` }, { filter: 'blur(0px)' }], { duration: reduce ? 1 : 900 });
         await Promise.all([cam(h, 900), sleep(250).then(() => cursorTo(cx + 5, cy + 6, 760))]);
         if (!alive()) return;
         cue('click');
@@ -269,8 +275,8 @@ function createUIStory(root, chapters, opts) {
     const r = c.result || {};
     // l'écran fond comme un liquide et se reforme en notification
     cue('liquid');
-    go(panel, { transform: camT(OVER).transform + ' scale(.32)', opacity: 0, borderRadius: '48px' }, { duration: 560, easing: EASE.in });
-    await liquid(panel, 0, 70, 520, alive); if (!alive()) return;
+    go(panel, { transform: camT(OVER).transform + ' scale(.32)', opacity: 0, borderRadius: 48 * SS + 'px' }, { duration: 560, easing: EASE.in });
+    await liquid(panel, 0, 70 * SS, 520, alive); if (!alive()) return;
     panel.style.filter = '';
     ticon.innerHTML = r.icon || DEFAULT_TICON;
     cue('blip');

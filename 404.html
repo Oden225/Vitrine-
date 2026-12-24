@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page introuvable | Dr Romaric Balet</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F3EC">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1E33">
+<link rel="icon" href="/Vitrine-/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/Vitrine-/img/apple-touch-icon.png">
+<style>
+/* Page 404 autonome : chemins absolus, car GitHub Pages la sert à n'importe quelle adresse du site */
+@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(/Vitrine-/fonts/Outfit-Bold.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/Vitrine-/fonts/Inter-Regular.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/Vitrine-/fonts/Inter-SemiBold.woff2) format('woff2')}
+:root{
+  --surface:#F7F3EC; --surface-raised:#FFFFFF; --ink:#0F3A66; --ink-muted:#4A5D75; --line:#DCD3C4; --line-strong:#7B8797;
+  --accent:#1664B0; --on-accent:#FFFFFF; --accent-soft:#E1EDFA; --accent-hover:#0F3A66;
+  --font-display:Outfit,Inter,system-ui,sans-serif; --font-sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --focus-ring:0 0 0 2px #f7f3ec,0 0 0 4px #1664b0; --ease:cubic-bezier(.16,1,.3,1);
+  --gutter:clamp(16px,4.4vw,64px)
+}
+@media (prefers-color-scheme:dark){:root{
+  --surface:#0B1E33; --surface-raised:#12304F; --ink:#EFE8DE; --ink-muted:#A9BCD3; --line:#2A4B70; --line-strong:#7393B8;
+  --accent:#8FBDEB; --on-accent:#0F3A66; --accent-soft:#133A5F; --accent-hover:#EFE8DE; --focus-ring:0 0 0 2px #0b1e33,0 0 0 4px #8fbdeb
+}}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);font:400 16px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
+::selection{background:#8FBDEB;color:#0F3A66}
+a{color:inherit}
+:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:9999px}
+.wrap{width:100%;max-width:calc(1312px + 2*var(--gutter));margin-inline:auto;padding-inline:max(var(--gutter),env(safe-area-inset-left,0px)) max(var(--gutter),env(safe-area-inset-right,0px))}
+header{padding-top:max(16px,env(safe-area-inset-top,0px))}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 10px;border-radius:9999px;background:var(--surface-raised);text-decoration:none;font:700 16px/1 var(--font-display)}
+.brand svg{width:32px;height:32px}
+.ring{fill:var(--ink)} .dot{fill:var(--accent)}
+main{flex:1;display:flex;align-items:center;padding-block:clamp(48px,9vw,120px)}
+h1{margin:0;font:700 clamp(44px,8.4vw,96px)/.95 var(--font-display);letter-spacing:-.04em;max-width:12ch;text-wrap:balance;overflow-wrap:break-word}
+.trace{display:block;width:100%;max-width:720px;height:auto;margin:clamp(28px,4vw,48px) 0;overflow:visible}
+.trace path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:0}
+p{margin:0;max-width:44ch;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--ink-muted);text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:9999px;font:600 15px/1 var(--font-sans);text-decoration:none;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform 160ms var(--ease),background-color 150ms ease,border-color 150ms ease}
+.btn:active{transform:scale(.97)}
+.primary{background:var(--accent);color:var(--on-accent)}
+.ghost{border:1px solid var(--line-strong)}
+@media (hover:hover) and (pointer:fine){.primary:hover{background:var(--accent-hover)}.ghost:hover{background:var(--accent-soft);border-color:var(--accent)}}
+footer{padding-block:24px max(24px,env(safe-area-inset-bottom,0px));font-size:14px;color:var(--ink-muted)}
+footer .line{border-top:1px solid var(--line);padding-top:20px}
+@media (prefers-reduced-motion:no-preference){
+  .trace path{animation:draw 2200ms var(--ease) 200ms both}
+  @keyframes draw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="/Vitrine-/"><svg viewBox="0 0 178.2 178.2" aria-hidden="true"><g transform="translate(-20.9 -27.5)"><path class="ring" fill-rule="evenodd" d="M157.22 41.04 A89.1 89.1 0 1 1 62.78 41.04 L77.94 65.29 A60.5 60.5 0 1 0 142.06 65.29 Z M135.34 53.17 A14.3 14.3 0 1 1 163.94 53.17 A14.3 14.3 0 1 1 135.34 53.17 Z M56.06 53.17 A14.3 14.3 0 1 1 84.66 53.17 A14.3 14.3 0 1 1 56.06 53.17 Z"/><circle class="dot" cx="110" cy="116.6" r="23.1"/></g></svg>Dr Romaric Balet</a>
+</header>
+<main class="wrap">
+  <div>
+    <h1>Cette page ne répond pas.</h1>
+    <svg class="trace" viewBox="0 0 720 80" aria-hidden="true"><path d="M2 50 H520 l10 8 l14 -46 l16 62 l12 -30 l8 6 H718"/></svg>
+    <p>L'adresse est peut-être mal saisie, ou la page a été déplacée. Le reste du site, lui, va très bien.</p>
+    <div class="actions">
+      <a class="btn primary" href="/Vitrine-/">Retour à l'accueil</a>
+      <a class="btn ghost" href="/Vitrine-/#projets">Voir les outils</a>
+    </div>
+  </div>
+</main>
+<footer class="wrap"><div class="line">Dr Balet Dégri Romaric Adolphe, San Pedro, Côte d'Ivoire</div></footer>
+</body>
+</html>
